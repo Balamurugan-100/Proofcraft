@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+- Add concise autonomous progress reporting for Think, Build, and Verify.
+- Require reuse of existing code and focused, minimal PRs.
+- Show the active tool in the Pi status line while it runs.
+
 ## 0.3.0
 
 - Add confirmed, task-scoped autonomous mode.

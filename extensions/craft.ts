@@ -29,7 +29,20 @@ Global rules:
 - Make the smallest reversible change that satisfies the success criteria.
 - Do not add speculative abstractions or unrelated cleanup.
 - If new evidence changes the scope or plan, pause and ask before proceeding.
-- Never claim completion or verification without fresh evidence.`;
+- Never claim completion or verification without fresh evidence.
+
+Code quality:
+- Reuse existing methods, abstractions, utilities, and project conventions before creating new ones.
+- Inspect callers and tests before changing shared code.
+- Justify every new dependency, wrapper, helper, or abstraction.
+- Keep the diff minimal and avoid unrelated formatting, cleanup, or refactoring.
+- Remove temporary or dead code before finishing.
+
+Pull requests:
+- Keep each PR focused on one clear outcome.
+- Include only files required for that outcome.
+- Do not bundle opportunistic refactors or unrelated fixes.
+- Describe the problem, cause, fix, verification evidence, and known gaps.`;
 
 function learningRules(mode: LearningMode): string {
 	if (mode === "off") {
@@ -53,7 +66,9 @@ function autonomousRules(enabled: boolean): string {
 	return `Autonomous mode is ON for this task only.
 - Do not wait for plan approval after Think.
 - Continue through the approved-by-you plan without unnecessary pauses.
-- Keep reporting meaningful progress and verification evidence.
+- Before each meaningful step, announce a concise [THINK], [BUILD], or [VERIFY] action and its purpose.
+- After each meaningful step, report the result or evidence in one or two lines.
+- Show what files, commands, and checks you are using without dumping private chain-of-thought.
 - Pause for ambiguity, material scope changes, destructive actions, external side effects, or failed verification with no safe next step.
 - Return to normal mode when this task completes or stops.`;
 }
@@ -124,6 +139,14 @@ export default function craft(pi: ExtensionAPI): void {
 			updateStatus(ctx, learningMode, autonomousMode);
 			ctx.ui.notify("Autonomous mode enabled for this task only.", "warning");
 		},
+	});
+
+	pi.on("tool_execution_start", (event, ctx) => {
+		ctx.ui.setStatus("craft", `craft: ${event.toolName}…`);
+	});
+
+	pi.on("tool_execution_end", (_event, ctx) => {
+		updateStatus(ctx, learningMode, autonomousMode);
 	});
 
 	pi.on("session_start", (_event, ctx) => {

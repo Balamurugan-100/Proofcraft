@@ -23,6 +23,11 @@ Craft keeps learning focused:
 
 Learning mode is enabled by default and can be changed with `/learning on|off|deep`.
 
+## Code and PR quality
+
+Craft reuses existing code and conventions, avoids unnecessary abstractions and
+unrelated cleanup, keeps diffs minimal, and limits each PR to one clear outcome.
+
 ## Autonomous mode
 
 Autonomous mode is deliberately opt-in. It removes the normal approval pause after
@@ -34,8 +39,9 @@ Request it only when necessary:
 /autonomous on
 ```
 
-Craft shows a strong warning and requires confirmation. It returns to approval-gated
-mode when the session starts again. Disable it immediately with:
+Craft shows a strong warning and requires confirmation. During execution it reports
+concise `[THINK]`, `[BUILD]`, and `[VERIFY]` actions plus their results. It returns
+to approval-gated mode when the session starts again. Disable it immediately with:
 
 ```text
 /autonomous off
