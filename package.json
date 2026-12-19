@@ -1,0 +1,13 @@
+{
+  "name": "pi-proofcraft",
+  "version": "0.1.0",
+  "description": "An always-on, learning-first development workflow extension for Pi",
+  "license": "MIT",
+  "keywords": ["pi-package"],
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "pi": {
+    "extensions": ["./extensions/proofcraft.ts"]
+  }
+}
